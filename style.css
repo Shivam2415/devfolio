@@ -1,5 +1,6 @@
 /* 1. Colour + Type System */
 :root {
+  color-scheme: light;
   --bg: #f8fafc;
   --surface: #ffffff;
   --ink: #0f172a;
@@ -8,6 +9,18 @@
   --brand-dark: #1d4ed8;
   --border: #e2e8f0;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Override the shared color variables when dark mode is selected. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --brand: #60a5fa;
+  --brand-dark: #93c5fd;
+  --border: #334155;
 }
 
 /* Reset & Base Rules */
@@ -79,6 +92,27 @@ img {
 
 .nav-list a:hover {
   color: var(--brand);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
 
 /* Sections */

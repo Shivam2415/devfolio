@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shivam Jangid — Developer Portfolio</title>
+  <!-- Apply the saved theme before styles load to avoid a light-theme flash. -->
+  <script>
+    if (localStorage.getItem("devfolio-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
   <!-- Optional: Simple emoji favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
@@ -21,6 +27,9 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
     </div>
   </header>
 
@@ -40,11 +49,15 @@
       <h2>Projects</h2>
       <div class="projects-grid">
         
-        <!-- Project Card 1 -->
+          <!-- Project Card 1 -->
         <article class="project-card">
-          <h3>[Project 1 Title]</h3>
-          <p>[One-line description of what this project does and what tech you used.]</p>
-          <a href="[Link to GitHub repo or live demo]" target="_blank" rel="noopener noreferrer" class="btn">View Project &rarr;</a>
+          <h3>FrameVault</h3>
+          <p>Responsive topic-based image search web app powered by the Wikimedia Commons API, featuring quick-topic chips, live result counts, loading/empty/error states, and 400px thumbnails for fast rendering.</p>
+          <p class="project-meta">
+            HTML &middot; CSS Grid &middot; JavaScript &middot;
+            <a href="https://github.com/Shivam2415/framevault" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </p>
+          <a href="https://shivam2415.github.io/framevault/" target="_blank" rel="noopener noreferrer" class="btn">View Live App</a>
         </article>
 
         <!-- Project Card 2 -->
@@ -79,5 +92,21 @@
     </div>
   </footer>
 
+  <!-- Keep the button label/state in sync and save the user's preference. -->
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const isDarkTheme = document.documentElement.dataset.theme === "dark";
+
+    themeToggle.setAttribute("aria-pressed", String(isDarkTheme));
+    themeToggle.textContent = isDarkTheme ? "Light mode" : "Dark mode";
+
+    themeToggle.addEventListener("click", () => {
+      const enableDarkTheme = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = enableDarkTheme ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(enableDarkTheme));
+      themeToggle.textContent = enableDarkTheme ? "Light mode" : "Dark mode";
+      localStorage.setItem("devfolio-theme", enableDarkTheme ? "dark" : "light");
+    });
+  </script>
 </body>
 </html>
